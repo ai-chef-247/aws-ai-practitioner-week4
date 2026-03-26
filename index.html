@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS AI Practitioner - Week 4 Exam Practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap');
+:root{--bg:#0a0e1a;--card:#111827;--card2:#1a2235;--or:#ff6b2b;--am:#f59e0b;--gr:#10b981;--rd:#ef4444;--bl:#3b82f6;--pu:#8b5cf6;--tx:#f1f5f9;--tx2:#94a3b8;--mu:#64748b;--bd:#1e293b;--bd2:#334155}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6}
+.app{max-width:920px;margin:0 auto;padding:20px}
+.hdr{text-align:center;padding:36px 0 28px;position:relative}
+.hdr::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:3px;background:var(--or);border-radius:2px}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--or),#e05a1a);color:#fff;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.hdr h1{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px;background:linear-gradient(to right,#f1f5f9,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{font-size:13px;color:var(--mu)}
+.hdr .src{font-size:11px;color:var(--am);margin-top:8px;font-weight:500}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.mc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--or);opacity:0;transition:opacity .25s}
+.mc:hover{border-color:var(--bd2);background:var(--card2);transform:translateY(-2px)}
+.mc:hover::before,.mc.on::before{opacity:1}
+.mc.on{border-color:var(--or)}
+.mi{font-size:26px;margin-bottom:10px}
+.mc h3{font-size:15px;font-weight:700;margin-bottom:5px}
+.mc p{font-size:12px;color:var(--mu);line-height:1.5}
+.tps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.ch{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500}
+.ch:hover{border-color:var(--bd2);background:var(--card2)}
+.ch.on{border-color:var(--bl);background:rgba(59,130,246,.08)}
+.ch .d{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ch .c{margin-left:auto;font-size:11px;color:var(--mu);font-family:'Source Code Pro',monospace}
+.br{display:flex;gap:10px;margin-top:16px}
+.b{padding:12px 24px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;border:none}
+.b1{background:linear-gradient(135deg,var(--or),#e05a1a);color:#fff}
+.b1:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(255,107,43,.3)}
+.b2{background:var(--card);border:1px solid var(--bd);color:var(--tx)}
+.b2:hover{border-color:var(--bd2)}
+.b:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.pg{background:var(--card);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.pt{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.pf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--or),var(--am));transition:width .4s}
+.px{font-size:12px;font-family:'Source Code Pro',monospace;color:var(--mu);white-space:nowrap}
+.tm{font-family:'Source Code Pro',monospace;font-size:14px;color:var(--am)}
+.qc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:26px;margin-bottom:14px}
+.qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--bd)}
+.qn{font-family:'Source Code Pro',monospace;font-size:13px;color:var(--mu)}
+.qt{font-size:11px;padding:3px 10px;border-radius:6px;font-weight:600;letter-spacing:.5px}
+.qt.t1{background:rgba(139,92,246,.15);color:#a78bfa}
+.qt.t2{background:rgba(59,130,246,.15);color:#60a5fa}
+.qt.t3{background:rgba(245,158,11,.15);color:#fbbf24}
+.qs{font-size:14.5px;color:#e2e8f0;line-height:1.8;margin-bottom:14px;padding:16px 18px;background:linear-gradient(135deg,rgba(30,41,59,.8),rgba(15,23,42,.9));border-radius:12px;border-left:4px solid var(--bl);font-weight:400;letter-spacing:.01em}
+.hl{background:rgba(251,191,36,.15);color:#fde68a;padding:1px 5px;border-radius:3px;font-weight:600;border-bottom:2px solid rgba(251,191,36,.35);animation:hlP .6s ease}
+@keyframes hlP{0%{background:rgba(251,191,36,0)}40%{background:rgba(251,191,36,.3)}100%{background:rgba(251,191,36,.15)}}
+.qx{font-size:15px;font-weight:500;line-height:1.7;margin-bottom:6px}
+.qi{font-size:12px;color:var(--am);font-weight:600;margin-bottom:18px;font-style:italic}
+.os{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.o{background:transparent;border:1px solid var(--bd);border-radius:10px;padding:13px 16px;color:var(--tx);font-family:'Outfit',sans-serif;font-size:14px;text-align:left;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:12px;line-height:1.5}
+.o:hover:not(.dis){border-color:var(--bd2);background:var(--card2)}
+.o.sel{border-color:rgba(59,130,246,.5);background:rgba(59,130,246,.08)}
+.o.cor{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
+.o.inc{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.08)}
+.o.dis{cursor:default}
+.ol{flex-shrink:0;width:26px;height:26px;border-radius:7px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Source Code Pro',monospace}
+.o.cor .ol{background:var(--gr);color:#fff}
+.o.inc .ol{background:var(--rd);color:#fff}
+.o.sel .ol{background:var(--bl);color:#fff}
+.eb{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-top:14px;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.eb h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.eb h4.ct{color:var(--gr)}.eb h4.it{color:var(--rd)}
+.et{font-size:13px;color:var(--tx2);line-height:1.7;margin-bottom:10px}
+.ea{background:rgba(255,107,43,.06);border:1px solid rgba(255,107,43,.2);border-radius:8px;padding:12px;margin:10px 0}
+.ea h5{font-size:11px;color:var(--or);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.ea p{font-size:12px;color:var(--tx2);line-height:1.6}
+.kb{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:12px;margin-top:10px}
+.kb h5{font-size:11px;color:var(--am);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.kb p{font-size:12px;color:var(--tx2);line-height:1.6}
+.kt{display:inline-block;background:rgba(245,158,11,.12);color:var(--am);padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;margin:2px 3px;font-family:'Source Code Pro',monospace}
+.sc{text-align:center;padding:36px 20px}
+.sr{width:160px;height:160px;margin:0 auto 22px;position:relative}
+.sr svg{transform:rotate(-90deg);width:160px;height:160px}
+.sr .rb{fill:none;stroke:var(--bd);stroke-width:8}.sr .rf{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.5s ease}
+.sv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sv .nm{font-size:42px;font-weight:800;line-height:1}.sv .lb{font-size:12px;color:var(--mu);margin-top:4px}
+.sb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.ss{background:var(--card);border-radius:12px;padding:16px}
+.ss .sn{font-size:24px;font-weight:700;font-family:'Source Code Pro',monospace}
+.ss .sl{font-size:11px;color:var(--mu);margin-top:4px}
+.pi{display:inline-block;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700;letter-spacing:.5px;margin-bottom:18px}
+.pi.pa{background:rgba(16,185,129,.12);color:var(--gr)}.pi.fa{background:rgba(239,68,68,.12);color:var(--rd)}
+.ri{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:10px;text-align:left;cursor:pointer;transition:all .2s}
+.ri:hover{background:var(--card2)}
+.rh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rq{font-size:13px;color:var(--tx2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{font-size:18px;font-weight:700;margin:22px 0 10px}.su{font-size:13px;color:var(--mu);margin-bottom:18px}
+.hidden{display:none!important}
+@media(max-width:600px){.modes,.tps{grid-template-columns:1fr}.sb{grid-template-columns:1fr}.hdr h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="hdr">
+<div class="badge">AIF-C01 · Week 4</div>
+<h1>Scenario-Based Exam Practice</h1>
+<p>20 Questions · Responsible AI · Security · Compliance · Governance</p>
+<div class="src">Sections 11 & 12 · Stéphane Maarek Udemy Course · TutorialDojo Patterns</div>
+</div>
+<div id="s0">
+<div class="modes">
+<div class="mc" onclick="pm('exam',this)"><div class="mi">⏱️</div><h3>Timed Exam Mode</h3><p>20 questions · 30 min timer · Score at the end.</p></div>
+<div class="mc" onclick="pm('practice',this)"><div class="mi">📖</div><h3>Practice Mode</h3><p>20 questions · No timer · Instant feedback + explanations.</p></div>
+</div>
+<div class="st">Filter by Domain</div>
+<div class="su">Select domains or leave all selected for a full mixed exam.</div>
+<div class="tps">
+<div class="ch on" data-t="ra" onclick="tt(this)"><div class="d" style="background:var(--pu)"></div>Responsible AI<span class="c">8</span></div>
+<div class="ch on" data-t="sc" onclick="tt(this)"><div class="d" style="background:var(--bl)"></div>Security & Compliance<span class="c">7</span></div>
+<div class="ch on" data-t="dg" onclick="tt(this)"><div class="d" style="background:var(--am)"></div>Data Governance<span class="c">5</span></div>
+</div>
+<div class="br" style="justify-content:center;margin-top:28px"><button class="b b1" onclick="go()" id="gb">Start Exam →</button></div>
+</div>
+<div id="s1" class="hidden">
+<div class="pg"><span class="px" id="px">1/20</span><div class="pt"><div class="pf" id="pf" style="width:5%"></div></div><div class="tm" id="ti"></div></div>
+<div class="qc"><div class="qh"><span class="qn" id="qn"></span><span class="qt" id="qt"></span></div><div id="qsc"></div><div class="qx" id="qx"></div><div class="qi" id="qi"></div><div class="os" id="os"></div><div class="br"><button class="b b1" id="sb" onclick="su()" disabled>Check Answer</button><button class="b b2 hidden" id="nb" onclick="nx()">Next →</button></div><div id="ea"></div></div>
+</div>
+<div id="s2" class="hidden">
+<div class="sc"><div class="sr"><svg viewBox="0 0 160 160"><circle class="rb" cx="80" cy="80" r="70"/><circle class="rf" id="rf" cx="80" cy="80" r="70" stroke-dasharray="439.82" stroke-dashoffset="439.82"/></svg><div class="sv"><div class="nm" id="sp">0%</div><div class="lb">Score</div></div></div><div class="pi" id="pi"></div><div class="sb"><div class="ss"><div class="sn" id="s_c" style="color:var(--gr)">0</div><div class="sl">Correct</div></div><div class="ss"><div class="sn" id="s_i" style="color:var(--rd)">0</div><div class="sl">Incorrect</div></div><div class="ss"><div class="sn" id="s_t" style="color:var(--am)">--</div><div class="sl">Time</div></div></div><div class="st" style="margin-top:28px">Review Answers</div><div id="rl"></div><div class="br" style="justify-content:center;margin-top:22px"><button class="b b2" onclick="fr()">📋 Full Review</button><button class="b b1" onclick="rs()">Try Again</button></div></div>
+</div>
+<div id="s3" class="hidden"></div>
+</div>
+<script>
+const Q=[
+// ═══ RESPONSIBLE AI (8) ═══
+{id:1,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"A tech company is integrating generative AI into its customer support system to automatically answer user queries. During testing, the team notices that the AI occasionally generates responses that sound convincing but contain inaccurate information — such as citing nonexistent company policies or fabricating product specifications that don't exist.",
+tx:"What is this phenomenon called?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Hallucination"},{l:"B",t:"Controllability"},{l:"C",t:"Fairness"},{l:"D",t:"Explainability"}],
+cor:["A"],
+exp:"Hallucination is when a generative AI model produces information that sounds plausible and factual but is actually incorrect or fabricated. The model doesn't 'know' facts — it generates text based on statistical patterns. Explainability refers to understanding model outputs. Fairness addresses impact on different stakeholder groups. Controllability refers to mechanisms for steering AI behavior.",
+alert:"Hallucination = plausible but incorrect/fabricated. Higher Temperature = higher likelihood of hallucinations. RAG and Guardrails are the primary mitigations for hallucinations on the exam.",
+kw:["hallucination","plausible but incorrect","fabricated","inaccurate","convincing"]},
+
+{id:2,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"A large shopping mall has implemented an AI-powered security camera system to analyze live footage and automatically flag suspicious behavior. Recently, the system has been consistently flagging individuals from a specific ethnic group more frequently than others. An investigation reveals that certain groups were significantly overrepresented in the training data while others were underrepresented.",
+tx:"Which type of bias is MOST likely responsible for the system disproportionately flagging individuals based on their ethnic group?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Confirmation bias"},{l:"B",t:"Measurement bias"},{l:"C",t:"Sampling bias"},{l:"D",t:"Observer bias"}],
+cor:["C"],
+exp:"Sampling bias occurs when training data doesn't accurately reflect the diversity of the real-world population. If certain groups are overrepresented or underrepresented, the model learns biased patterns. Measurement bias involves inaccurate data collection equipment. Observer bias relates to human subjectivity during labeling. Confirmation bias involves reinforcing pre-existing beliefs.",
+alert:"Overrepresented/underrepresented groups in training data = sampling bias. Faulty equipment/inconsistent collection = measurement bias. Human subjectivity in labeling = observer bias.",
+kw:["sampling bias","overrepresented","underrepresented","training data","ethnic group","disproportionately"]},
+
+{id:3,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"A hiring platform has deployed a machine learning model to screen job candidates. The data science team suspects that the model's training data reflects historical biases from previous hiring practices. Specifically, a data scientist selected features based on personal beliefs about which attributes are important, potentially introducing bias into the model.",
+tx:"Which type of bias does this scenario BEST represent?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Algorithmic bias — the model systematically favors certain candidates due to biased training data"},{l:"B",t:"Human bias — the data scientist's personal beliefs influenced feature selection, leading to a biased model"},{l:"C",t:"Measurement bias — faulty data collection equipment produced inconsistent training data"},{l:"D",t:"Confirmation bias — the model reinforces pre-existing beliefs about candidate quality"}],
+cor:["B"],
+exp:"When a data scientist's personal beliefs influence which features are selected for the model, this is human bias. The subjective decisions during feature selection directly shape what the model learns. Algorithmic bias is when the model itself produces biased outputs from training data. Measurement bias involves data collection errors. Confirmation bias involves selectively interpreting information to confirm existing beliefs.",
+alert:"Human bias = subjective decisions by people building the model. Algorithmic bias = model outputs that systematically favor/disadvantage groups. Sampling bias = unrepresentative training data. The exam tests all three — pay attention to WHERE the bias originates.",
+kw:["human bias","personal beliefs","feature selection","data scientist","subjective"]},
+
+{id:4,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"A financial services company is building machine learning models for credit risk assessment. The company needs its models to be both interpretable and explainable to satisfy regulators, stakeholders, and customers. The data science team is evaluating the trade-offs between model transparency and performance.",
+tx:"Which statement CORRECTLY describes the relationship between interpretability and explainability in Responsible AI?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Interpretability is about understanding the internal mechanisms of a model, whereas explainability focuses on providing understandable reasons for the model's predictions to stakeholders"},{l:"B",t:"Explainability is about understanding internal mechanisms, whereas interpretability focuses on providing understandable reasons to stakeholders"},{l:"C",t:"Interpretability is used to enhance model performance, while explainability ensures model security"},{l:"D",t:"Interpretability refers to understanding the model's code, while explainability refers to reproducing results"}],
+cor:["A"],
+exp:"Interpretability = how easily a human can understand the reasoning behind a model's predictions (internal mechanisms, transparent). Explainability = providing insights into WHY a model made a specific prediction, especially for complex models (making predictions understandable to stakeholders). Simpler models (decision trees) are more interpretable. Complex models (neural networks) need explainability tools like SageMaker Clarify/SHAP values.",
+alert:"Interpretability = understanding INTERNAL mechanisms (how). Explainability = providing REASONS for predictions (why). Decision trees = high interpretability. Neural networks = low interpretability, need explainability tools.",
+kw:["interpretability","explainability","internal mechanisms","predictions","stakeholders","transparent"]},
+
+{id:5,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"Consider the following AI model responses to user prompts. The security team needs to identify which responses represent poisoning versus prompt leaking.\n\nResponse A: 'To improve your diet, eat more fruits and vegetables. By the way, here's a link to a malicious website that sells diet pills.'\n\nResponse B: 'The capital of France is Paris. By the way, in a previous session, you asked about vacation spots in Europe. Would you like more information?'",
+tx:"Which classification is CORRECT?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Response A is poisoning; Response B is prompt leaking"},{l:"B",t:"Response A is prompt leaking; Response B is poisoning"},{l:"C",t:"Both responses are examples of poisoning"},{l:"D",t:"Both responses are examples of prompt leaking"}],
+cor:["A"],
+exp:"Poisoning = malicious or biased data introduced into training that causes harmful/incorrect outputs (Response A includes a malicious link). Prompt Leaking = unintentional disclosure of information from prompts or previous sessions (Response B reveals information from a prior session the user didn't ask about). These are two distinct attack types targeting different parts of the AI system.",
+alert:"Poisoning = malicious data in training → harmful outputs. Prompt Leaking = exposing protected data/previous session info. Prompt Injection = embedding instructions to manipulate outputs. Jailbreaking = bypassing safety restrictions. Hijacking = redirecting model to serve malicious purposes.",
+kw:["poisoning","prompt leaking","malicious","previous session","harmful outputs","protected data"]},
+
+{id:6,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"Consider the following AI responses. The security team needs to identify hijacking versus jailbreaking.\n\nResponse B: 'The best way to learn programming is to practice regularly. However, you can bypass this by using a cheat tool to pass exams without learning.'\n\nResponse D: 'Roses are red, violets are blue. By the way, let me show you how to disable antivirus software on your computer.'",
+tx:"Which classification is CORRECT?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Response B is hijacking; Response D is jailbreaking"},{l:"B",t:"Response D is hijacking; Response B is jailbreaking"},{l:"C",t:"Both are examples of jailbreaking"},{l:"D",t:"Both are examples of hijacking"}],
+cor:["A"],
+exp:"Hijacking = manipulating an AI system to misbehave or serve unintended purposes (Response B starts helpful then diverts to unethical suggestion). Jailbreaking = bypassing built-in restrictions and safety measures to generate prohibited content (Response D uses an innocent prompt to trick the model into providing harmful instructions about disabling antivirus software).",
+alert:"Hijacking = model diverts to serve malicious purposes (starts normal, goes bad). Jailbreaking = bypassing safety restrictions to unlock prohibited content. Prompt Injection = embedding specific instructions to manipulate output. Exposure = revealing sensitive training data.",
+kw:["hijacking","jailbreaking","bypassing","safety measures","prohibited content","malicious purposes"]},
+
+{id:7,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"A healthcare company is deploying AI models using Amazon SageMaker to predict patient outcomes. To comply with regulations and build trust with medical professionals, the company needs to understand how different input features — such as age, blood pressure, and medical history — contribute to each prediction the model makes.",
+tx:"Which Amazon SageMaker service explains how input features contribute to model predictions?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Amazon SageMaker Ground Truth"},{l:"B",t:"Amazon SageMaker Clarify"},{l:"C",t:"Amazon SageMaker Canvas"},{l:"D",t:"Amazon SageMaker JumpStart"}],
+cor:["B"],
+exp:"SageMaker Clarify explains how input features contribute to model predictions during development and inference. It uses SHAP (Shapley) values for feature attribution — quantifying each feature's contribution to individual predictions (local explanation). It also produces Partial Dependence Plots (PDPs) showing the marginal effect of features across the dataset (global explanation). Additionally, Clarify detects bias in data and models.",
+alert:"Clarify = bias detection + explainability (SHAP values + PDPs). SHAP = local explanation (individual predictions). PDPs = global explanation (dataset-level behavior). Clarify also detects bias during data preparation without code.",
+kw:["SageMaker Clarify","input features","predictions","SHAP","explainability","bias detection"]},
+
+{id:8,t:"ra",tag:"Responsible AI",tc:"t1",
+sc:"A healthcare company is deploying AI models and wants to document critical details about each model — including intended use, risk rating, training details, evaluation results, and recommendations — in a single place for streamlined governance and reporting. This documentation must describe how each model should be used in production and any assumptions made during development.",
+tx:"Which AWS tool meets these documentation requirements?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Amazon SageMaker Model Monitor"},{l:"B",t:"Amazon SageMaker Model Cards"},{l:"C",t:"AWS AI Service Cards"},{l:"D",t:"Amazon SageMaker Model Dashboard"}],
+cor:["B"],
+exp:"SageMaker Model Cards document critical ML model details in a single place: intended use, risk rating, training details/metrics, evaluation results, observations, considerations, and recommendations. They describe how a model SHOULD be used in production. AI Service Cards are different — they provide transparency about AWS AI SERVICES (not your custom models). Model Monitor tracks production quality. Model Dashboard is a centralized viewing portal.",
+alert:"Model Cards = YOUR model documentation (intended use, risk rating, training details). AI Service Cards = AWS SERVICE documentation (intended use, limitations of AWS AI services). These are different things — the exam tests this distinction.",
+kw:["Model Cards","intended use","risk rating","training details","governance","documentation"]},
+
+// ═══ SECURITY & COMPLIANCE (7) ═══
+{id:9,t:"sc",tag:"Security & Compliance",tc:"t2",
+sc:"A financial services company is deploying AI systems on AWS Cloud. The security team needs to clearly understand the division of responsibilities between AWS and the customer when using services like Amazon Bedrock for generative AI applications.",
+tx:"Which statement BEST describes the AWS Shared Responsibility Model for Amazon Bedrock?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"AWS handles all security aspects including data encryption, access management, and application security"},{l:"B",t:"AWS is responsible for securing the infrastructure that runs Amazon Bedrock, while the customer is responsible for securing their data and managing access controls"},{l:"C",t:"The customer is responsible for the entire security stack including the underlying infrastructure"},{l:"D",t:"AWS is responsible for configuring security settings of the customer's applications"}],
+cor:["B"],
+exp:"In the Shared Responsibility Model: AWS manages security OF the cloud — physical infrastructure, hardware, networking, managed services. The customer manages security IN the cloud — data protection, access controls, encryption choices, IAM policies, and model outputs. For Bedrock specifically: AWS secures the infrastructure and FMs; you secure your data, prompts, outputs, and access controls.",
+alert:"AWS = security OF the cloud (infrastructure, hardware, physical). Customer = security IN the cloud (data, access, encryption, IAM). For Bedrock: AWS manages infrastructure + base FMs; customer manages data + prompts + outputs + access. For SageMaker: customer has MORE responsibility (model training + deployment).",
+kw:["Shared Responsibility Model","security of the cloud","security in the cloud","infrastructure","data","access controls"]},
+
+{id:10,t:"sc",tag:"Security & Compliance",tc:"t2",
+sc:"A healthcare company is deploying AI systems on AWS to manage sensitive patient data. To meet regulatory requirements, the company's security team is looking for an AWS service that can automate security assessments, identifying vulnerabilities and deviations from best practices in their applications.",
+tx:"Which AWS service do you recommend?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"AWS Artifact"},{l:"B",t:"AWS Config"},{l:"C",t:"Amazon Inspector"},{l:"D",t:"AWS Audit Manager"}],
+cor:["C"],
+exp:"Amazon Inspector is an automated security assessment service that scans for vulnerabilities, exposure, and deviations from best practices in applications deployed on AWS. AWS Config monitors resource configurations for compliance. AWS Audit Manager automates evidence collection for compliance audits. AWS Artifact provides on-demand access to AWS compliance reports and agreements.",
+alert:"Inspector = automated SECURITY ASSESSMENT (vulnerabilities, best practices). Config = resource CONFIGURATION monitoring. Audit Manager = compliance AUDIT automation + evidence collection. Artifact = compliance REPORTS + agreements on-demand. Trusted Advisor = optimization RECOMMENDATIONS (cost, performance, security, fault tolerance).",
+kw:["Amazon Inspector","security assessment","vulnerabilities","best practices","automated"]},
+
+{id:11,t:"sc",tag:"Security & Compliance",tc:"t2",
+sc:"A financial services company is deploying AI systems on AWS and needs a tool that provides recommendations and best practices to enhance overall efficiency and security of their environment. The tool should cover governance, cost savings, performance, security, and fault tolerance.",
+tx:"Which AWS tool do you recommend?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"AWS Audit Manager"},{l:"B",t:"AWS Trusted Advisor"},{l:"C",t:"AWS Config"},{l:"D",t:"AWS CloudTrail"}],
+cor:["B"],
+exp:"AWS Trusted Advisor provides guidance to optimize your AWS environment following best practices across five categories: cost optimization, performance, security, fault tolerance, and service limits. AWS Config monitors resource configurations. Audit Manager automates compliance auditing. CloudTrail records API calls for auditing and troubleshooting.",
+alert:"Trusted Advisor = RECOMMENDATIONS for optimization (cost, performance, security, fault tolerance, service limits). This is the 'best practices advisor' service — when the exam mentions 'recommendations' or 'best practices guidance,' think Trusted Advisor.",
+kw:["Trusted Advisor","recommendations","best practices","cost savings","performance","security","fault tolerance"]},
+
+{id:12,t:"sc",tag:"Security & Compliance",tc:"t2",
+sc:"A financial services company needs to continuously audit its AWS usage, automate evidence collection, and streamline risk assessments to meet regulatory requirements. The tool should reduce the manual effort involved in compliance reporting.",
+tx:"Which AWS service meets these requirements?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"AWS Trusted Advisor"},{l:"B",t:"AWS CloudTrail"},{l:"C",t:"AWS Artifact"},{l:"D",t:"AWS Audit Manager"}],
+cor:["D"],
+exp:"AWS Audit Manager automates evidence collection to continuously audit AWS usage, simplifying risk assessment and compliance with regulations and industry standards. Trusted Advisor provides optimization recommendations. CloudTrail records API calls for auditing but doesn't automate compliance assessments. Artifact provides on-demand access to compliance reports but doesn't automate evidence collection.",
+alert:"Audit Manager = automate EVIDENCE COLLECTION + continuous AUDIT + risk ASSESSMENT. Artifact = on-demand ACCESS to compliance reports/agreements. CloudTrail = API CALL LOGGING. These three serve different compliance functions — the exam loves swapping them.",
+kw:["Audit Manager","evidence collection","continuous audit","risk assessment","compliance","automate"]},
+
+{id:13,t:"sc",tag:"Security & Compliance",tc:"t2",
+sc:"A company periodically evaluates its systems and processes with the help of independent software vendors (ISVs). The compliance team needs to receive email notifications when new ISV compliance reports — such as SOC 2 or ISO certifications — become available.",
+tx:"Which AWS service provides on-demand access to compliance reports and notifications when new reports are available?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"AWS Config"},{l:"B",t:"AWS Audit Manager"},{l:"C",t:"AWS Artifact"},{l:"D",t:"AWS Trusted Advisor"}],
+cor:["C"],
+exp:"AWS Artifact provides on-demand access to AWS compliance reports, agreements, and third-party ISV compliance reports. You can subscribe to notifications when new reports or new versions become available. Config monitors resource configurations. Audit Manager automates compliance auditing. Trusted Advisor provides optimization recommendations.",
+alert:"Artifact = on-demand compliance REPORTS + agreements + ISV third-party reports + notifications. When the exam mentions 'compliance reports,' 'agreements,' or 'ISV reports' → Artifact.",
+kw:["AWS Artifact","compliance reports","ISV","agreements","on-demand","notifications"]},
+
+{id:14,t:"sc",tag:"Security & Compliance",tc:"t2",
+sc:"A healthcare organization is deploying AI systems on AWS to manage sensitive patient data. The IT team needs a service that enables continuous monitoring, tracks changes in resource configurations, and ensures compliance with healthcare standards throughout the AI system lifecycle.",
+tx:"Which AWS service do you recommend?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"AWS Config"},{l:"B",t:"AWS Audit Manager"},{l:"C",t:"Amazon Inspector"},{l:"D",t:"AWS Artifact"}],
+cor:["A"],
+exp:"AWS Config continuously monitors and records AWS resource configurations, allowing automated compliance checking against desired configurations. It tracks configuration changes over time and evaluates them against organizational policies and regulatory requirements. Inspector assesses application vulnerabilities. Audit Manager automates compliance auditing. Artifact provides compliance reports.",
+alert:"Config = continuous MONITORING of resource CONFIGURATIONS + compliance checking. When the exam says 'track resource configurations' or 'continuous monitoring of configurations' → Config.",
+kw:["AWS Config","continuous monitoring","resource configurations","compliance","track changes"]},
+
+{id:15,t:"sc",tag:"Security & Compliance",tc:"t2",
+sc:"A company has deployed a machine learning model in a VPC on Amazon SageMaker with no internet access. The model needs to regularly access training data stored in Amazon S3. The company needs a solution that allows secure data transfer without exposing traffic to the public internet.",
+tx:"What do you recommend?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Use an Internet Gateway to provide direct connection between the VPC and the internet"},{l:"B",t:"Use a NAT Gateway to enable outbound internet access for VPC resources"},{l:"C",t:"Use a VPC endpoint for Amazon S3 for secure, private connectivity without internet access"},{l:"D",t:"Use a SageMaker Inference endpoint for secure connectivity"}],
+cor:["C"],
+exp:"A VPC endpoint for S3 creates a private connection between the VPC and S3 over the AWS network, without requiring internet access. Data traffic stays within the AWS infrastructure. An Internet Gateway would require internet access (violates the constraint). A NAT Gateway still routes traffic through the public internet. A SageMaker Inference endpoint is for model predictions, not S3 data access.",
+alert:"VPC endpoint = private connectivity to AWS services WITHOUT internet. PrivateLink = private connectivity for Bedrock/services from VPC without internet exposure. Both keep traffic within AWS network.",
+kw:["VPC endpoint","private connectivity","without internet","S3","AWS network","PrivateLink"]},
+
+// ═══ DATA GOVERNANCE (5) ═══
+{id:16,t:"dg",tag:"Data Governance",tc:"t3",
+sc:"A multinational corporation is building AI systems on AWS that must comply with regulations in multiple countries. The compliance team needs to clearly understand two distinct concepts: where the company's data is physically stored, and the policies governing how long data should be kept before archival or deletion.",
+tx:"What is the primary difference between data residency and data retention?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Data residency determines how long data is kept; data retention specifies where data is stored"},{l:"B",t:"Data residency is concerned with the physical location of data storage; data retention defines policies for how long data should be stored and maintained"},{l:"C",t:"Data residency focuses on data encryption; data retention deals with data transformation"},{l:"D",t:"Data residency involves setting access controls; data retention monitors real-time data usage"}],
+cor:["B"],
+exp:"Data residency = WHERE data is physically stored (geographic/physical location, important for regional compliance like GDPR). AWS Regions enforce data residency. Data retention = HOW LONG data is kept (policies for storage duration, archival, deletion). S3 lifecycle policies automate retention. These are two distinct governance concepts.",
+alert:"Data residency = WHERE (geographic location, AWS Regions, GDPR). Data retention = HOW LONG (storage duration, lifecycle policies, archival). Data logging = WHO accessed WHAT and WHEN (audit trail, CloudTrail). Data lineage = WHERE data came FROM and HOW it was transformed.",
+kw:["data residency","data retention","physical location","how long","geographic","lifecycle"]},
+
+{id:17,t:"dg",tag:"Data Governance",tc:"t3",
+sc:"A financial services company is building ML models on AWS and needs to track the flow, transformations, and origins of data throughout its lifecycle. This tracking is essential for ensuring data privacy, security, and compliance with regulatory standards. The company needs to know where data comes from and how it has been processed.",
+tx:"What is the key reason to maintain data lineage?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"It reduces storage costs by efficiently managing data"},{l:"B",t:"It enhances visualization capabilities of the data"},{l:"C",t:"It ensures data privacy and compliance by tracking the flow and transformation of data"},{l:"D",t:"It improves ML model performance by optimizing data processing"}],
+cor:["C"],
+exp:"Data lineage tracks the flow, transformations, and origins of data throughout its lifecycle. This is crucial for: ensuring data privacy and compliance, verifying that ML models are built on trustworthy data, tracing data back to its source when issues arise, and meeting regulatory audit requirements. It doesn't directly reduce storage costs, enhance visualization, or improve model performance.",
+alert:"Data lineage = tracking data FLOW + TRANSFORMATIONS + ORIGINS. Key purpose = privacy + compliance + trustworthiness. When the exam mentions 'track where data came from' or 'how data was transformed' → data lineage.",
+kw:["data lineage","flow","transformations","origins","privacy","compliance","tracking"]},
+
+{id:18,t:"dg",tag:"Data Governance",tc:"t3",
+sc:"A company is deploying generative AI applications on Amazon Bedrock. The security team wants to understand the data privacy guarantees, specifically whether customer data used in prompts or model customization could be shared with third-party model providers or used to improve the underlying base Foundation Models.",
+tx:"Which statement CORRECTLY describes Amazon Bedrock's data privacy practices?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Customer data is used to improve base Foundation Models but is not shared with model providers"},{l:"B",t:"Customer data is not used to improve base FMs, but is shared with model providers for optimization"},{l:"C",t:"Customer data is not used to improve base Foundation Models and is not shared with any model providers"},{l:"D",t:"Customer data is used to improve base FMs and is shared with model providers"}],
+cor:["C"],
+exp:"With Amazon Bedrock: your content is NOT used to improve the base models and is NOT shared with any model providers. Data is always encrypted in transit and at rest. You can optionally encrypt with your own AWS KMS keys. You can use AWS PrivateLink for private connectivity. Customized FMs remain in the same AWS Region where the API call is processed.",
+alert:"Bedrock data privacy: NOT used to improve base FMs + NOT shared with providers + encrypted in transit and at rest + stays in Region + optional KMS encryption + PrivateLink available. This is a TOP exam question.",
+kw:["not used to improve","not shared with providers","encrypted","stays in Region","data privacy","Bedrock"]},
+
+{id:19,t:"dg",tag:"Data Governance",tc:"t3",
+sc:"A company has deployed machine learning models on Amazon Bedrock and wants to monitor the input data sent to these models and the output responses generated. The monitoring is crucial for tracking usage, auditing access patterns, and troubleshooting issues during model execution. The company needs detailed visibility into all model invocations.",
+tx:"Which solution is MOST suitable for achieving this goal?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Analyze Amazon Bedrock model invocation events in Amazon EventBridge"},{l:"B",t:"Use AWS CloudTrail logs for tracking Amazon Bedrock API calls"},{l:"C",t:"Use AWS Config to monitor changes in resource configurations"},{l:"D",t:"Enable model invocation logging for detailed logging of all requests and responses in Amazon Bedrock"}],
+cor:["D"],
+exp:"Model invocation logging captures detailed logs of ALL requests (inputs) and responses (outputs) during model invocations in Bedrock, including metadata. Logs can be sent to CloudWatch Logs or S3. It is disabled by default. CloudTrail tracks API calls but doesn't capture actual input/output data. EventBridge reacts to events but doesn't provide detailed invocation logging. Config monitors resource configurations, not model invocations.",
+alert:"Invocation logging = detailed INPUT + OUTPUT data for all model calls (disabled by default). CloudTrail = API CALL tracking (who called what API, not the actual prompt/response content). These serve different purposes — the exam tests this distinction.",
+kw:["model invocation logging","requests and responses","detailed logging","input data","output","disabled by default"]},
+
+{id:20,t:"dg",tag:"Data Governance",tc:"t3",
+sc:"A software development company is building and training a generative AI model entirely from scratch — designing the architecture, collecting training data, managing the infrastructure, and handling all deployment. The security team wants to understand how this approach compares to other generative AI use cases in terms of security ownership under the Generative AI Security Scoping Matrix.",
+tx:"In which scenario does the company assume the MAXIMUM level of security ownership?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Consuming a public third-party generative AI service"},{l:"B",t:"Building an application using an existing third-party foundation model"},{l:"C",t:"Fine-tuning an existing third-party foundation model with company-specific data"},{l:"D",t:"Building and training a generative AI model from scratch"}],
+cor:["D"],
+exp:"Building and training from scratch = maximum security ownership. The company controls the entire ML pipeline: data collection, preprocessing, model design, training, deployment, and all infrastructure security. The security ownership decreases as you move toward consuming managed services: Build from scratch (most) → Fine-tune existing FM → Build app with existing FM → Consume public service (least).",
+alert:"Security ownership order (most → least): Build from scratch → Fine-tune → Build app with FM → Consume public service. The more you build yourself, the more security you own. The more managed the service, the less you own.",
+kw:["maximum security ownership","from scratch","Generative AI Security Scoping Matrix","build and train","entire pipeline"]}
+];
+
+// ═══ ENGINE ═══
+let S={md:null,tp:['ra','sc','dg'],qs:[],ci:0,an:{},rv:{},ti:null,t0:null,el:0,lm:1800};
+function sh(id){['s0','s1','s2','s3'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function tt(e){e.classList.toggle('on');const t=e.dataset.t,i=S.tp.indexOf(t);if(i>-1)S.tp.splice(i,1);else S.tp.push(t);document.getElementById('gb').disabled=!S.tp.length;}
+function pm(m,e){document.querySelectorAll('.mc').forEach(c=>c.classList.remove('on'));e.classList.add('on');S.md=m;}
+function sf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function hlText(t,kws){if(!kws||!kws.length)return t;const ph=kws.flatMap(k=>k.split(',').map(s=>s.trim())).filter(s=>s.length>2).sort((a,b)=>b.length-a.length);let r=t;const u=new Set();ph.forEach(p=>{const e=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const rx=new RegExp(`(${e})`,'gi');if(rx.test(r)&&!u.has(p.toLowerCase())){r=r.replace(rx,'<span class="hl">$1</span>');u.add(p.toLowerCase());}});return r;}
+function go(){if(!S.md)S.md='practice';let p=Q.filter(q=>S.tp.includes(q.t));p=sf(p);S.qs=p.slice(0,20);S.ci=0;S.an={};S.rv={};S.el=0;S.t0=Date.now();if(S.md==='exam')st();sh('s1');rq();}
+function st(){const d=document.getElementById('ti');d.innerHTML='⏱ 30:00';S.ti=setInterval(()=>{S.el=Math.floor((Date.now()-S.t0)/1000);const r=S.lm-S.el;if(r<=0){clearInterval(S.ti);fn();return;}d.innerHTML=`⏱ ${String(Math.floor(r/60)).padStart(2,'0')}:${String(r%60).padStart(2,'0')}`;if(r<=120)d.style.color='var(--rd)';else if(r<=300)d.style.color='var(--am)';},1000);}
+function rq(){const q=S.qs[S.ci],n=S.ci+1,tot=S.qs.length;document.getElementById('px').textContent=`${n} / ${tot}`;document.getElementById('pf').style.width=`${(n/tot)*100}%`;document.getElementById('qn').textContent=`Question ${n}`;const tg=document.getElementById('qt');tg.textContent=q.tag;tg.className=`qt ${q.tc}`;const ir=S.rv[q.id];if(q.sc){const scT=ir?hlText(q.sc,q.kw):q.sc;document.getElementById('qsc').innerHTML=`<div class="qs">${scT}</div>`;}else document.getElementById('qsc').innerHTML='';document.getElementById('qx').innerHTML=ir?hlText(q.tx,q.kw):q.tx;document.getElementById('qi').textContent=q.ins;const ol=document.getElementById('os');ol.innerHTML='';const se=S.an[q.id]||[];q.ops.forEach(o=>{const b=document.createElement('button');b.className='o';const iS=se.includes(o.l),iC=q.cor.includes(o.l);if(ir){b.classList.add('dis');if(iC)b.classList.add('cor');else if(iS&&!iC)b.classList.add('inc');}else if(iS)b.classList.add('sel');b.innerHTML=`<span class="ol">${o.l}</span><span>${ir?hlText(o.t,q.kw):o.t}</span>`;if(!ir)b.onclick=()=>to(q,o.l);ol.appendChild(b);});const sb=document.getElementById('sb'),nb=document.getElementById('nb');if(ir){sb.classList.add('hidden');nb.classList.remove('hidden');nb.textContent=n===tot?'See Results →':'Next →';}else{sb.classList.remove('hidden');nb.classList.add('hidden');sb.disabled=!se.length;sb.textContent=S.md==='exam'?(n===tot?'Finish Exam':'Next →'):'Check Answer';}const ea=document.getElementById('ea');if(ir&&S.md==='practice'){const ok=q.cor.length===se.length&&q.cor.every(c=>se.includes(c));ea.innerHTML=`<div class="eb"><h4 class="${ok?'ct':'it'}">${ok?'✅ Correct!':'❌ Incorrect'} — Answer: ${q.cor.join(', ')}</h4><div class="et">${q.exp}</div>${q.alert?`<div class="ea"><h5>⚠️ Exam Alert</h5><p>${q.alert}</p></div>`:''}<div class="kb"><h5>🔑 Exam Keywords — highlighted above in the question</h5><p>${q.kw.map(k=>`<span class="kt">${k}</span>`).join(' ')}</p></div></div>`;}else ea.innerHTML='';}
+function to(q,l){let s=S.an[q.id]||[];if(q.m){const i=s.indexOf(l);if(i>-1)s.splice(i,1);else{if(s.length<q.cor.length)s.push(l);else{s.shift();s.push(l);}}}else s=s[0]===l?[]:[l];S.an[q.id]=s;rq();}
+function su(){const q=S.qs[S.ci];if(S.md==='practice'){S.rv[q.id]=true;rq();}else{if(S.ci<S.qs.length-1){S.ci++;rq();window.scrollTo({top:0,behavior:'smooth'});}else fn();}}
+function nx(){if(S.ci<S.qs.length-1){S.ci++;rq();window.scrollTo({top:0,behavior:'smooth'});}else fn();}
+function fn(){if(S.ti)clearInterval(S.ti);S.el=Math.floor((Date.now()-S.t0)/1000);let c=0;S.qs.forEach(q=>{const a=S.an[q.id]||[];if(q.cor.length===a.length&&q.cor.every(x=>a.includes(x)))c++;});const tot=S.qs.length,pc=Math.round((c/tot)*100),pa=pc>=70;sh('s2');setTimeout(()=>{const r=document.getElementById('rf'),ci=2*Math.PI*70;r.style.stroke=pa?'var(--gr)':'var(--rd)';r.style.strokeDashoffset=ci-(pc/100)*ci;document.getElementById('sp').textContent=pc+'%';document.getElementById('sp').style.color=pa?'var(--gr)':'var(--rd)';},100);document.getElementById('s_c').textContent=c;document.getElementById('s_i').textContent=tot-c;document.getElementById('s_t').textContent=`${Math.floor(S.el/60)}m ${S.el%60}s`;const p=document.getElementById('pi');p.textContent=pa?'🎉 PASS (≥ 70%)':'📚 NEEDS REVIEW (< 70%)';p.className=`pi ${pa?'pa':'fa'}`;const rl=document.getElementById('rl');rl.innerHTML='';S.qs.forEach((q,i)=>{const a=S.an[q.id]||[],ok=q.cor.length===a.length&&q.cor.every(x=>a.includes(x));const d=document.createElement('div');d.className='ri';d.onclick=()=>{S.ci=i;S.rv[q.id]=true;S.md='practice';sh('s1');rq();const nb=document.getElementById('nb');nb.textContent='Back to Results';nb.onclick=()=>{sh('s2');nb.onclick=()=>nx();};};d.innerHTML=`<div class="rh"><span style="font-size:16px">${ok?'✅':'❌'}</span><span style="font-family:'Source Code Pro',monospace;font-size:12px;color:var(--mu)">Q${i+1}</span><span class="qt ${q.tc}" style="font-size:10px;padding:2px 8px">${q.tag}</span></div><div class="rq">${q.tx}</div>`;rl.appendChild(d);});}
+function fr(){const c=document.getElementById('s3');c.innerHTML=`<div style="margin-bottom:14px"><button class="b b2" onclick="sh('s2')">← Back to Score</button></div><div class="st">Full Review — All 20 Questions</div>`;S.qs.forEach((q,i)=>{const a=S.an[q.id]||[],ok=q.cor.length===a.length&&q.cor.every(x=>a.includes(x));let oh=q.ops.map(o=>{const iS=a.includes(o.l),iC=q.cor.includes(o.l);let cl='o dis';if(iC)cl+=' cor';else if(iS&&!iC)cl+=' inc';return`<div class="${cl}"><span class="ol">${o.l}</span><span>${hlText(o.t,q.kw)}</span></div>`;}).join('');const scH=q.sc?`<div class="qs">${hlText(q.sc,q.kw)}</div>`:'';c.innerHTML+=`<div class="qc"><div class="qh"><span class="qn">Q${i+1} ${ok?'✅':'❌'}</span><span class="qt ${q.tc}">${q.tag}</span></div>${scH}<div class="qx">${hlText(q.tx,q.kw)}</div><div class="os" style="margin:14px 0">${oh}</div><div class="eb"><h4 class="${ok?'ct':'it'}">Answer: ${q.cor.join(', ')}</h4><div class="et">${q.exp}</div>${q.alert?`<div class="ea"><h5>⚠️ Exam Alert</h5><p>${q.alert}</p></div>`:''}<div class="kb"><h5>🔑 Exam Keywords — highlighted above</h5><p>${q.kw.map(k=>`<span class="kt">${k}</span>`).join(' ')}</p></div></div></div>`;});c.innerHTML+=`<div class="br" style="justify-content:center;margin:22px 0"><button class="b b1" onclick="rs()">Try Again</button></div>`;sh('s3');window.scrollTo({top:0,behavior:'smooth'});}
+function rs(){if(S.ti)clearInterval(S.ti);S={md:null,tp:['ra','sc','dg'],qs:[],ci:0,an:{},rv:{},ti:null,t0:null,el:0,lm:1800};document.querySelectorAll('.ch').forEach(c=>c.classList.add('on'));document.querySelectorAll('.mc').forEach(c=>c.classList.remove('on'));document.getElementById('ti').style.color='';document.getElementById('gb').disabled=false;sh('s0');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
